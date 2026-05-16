@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  hardhat:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - .:/app
+    # Using a command to ensure hardhat boots cleanly if node_modules are present,
+    # or installs them if they somehow got wiped. Then runs the local node.
+    command: >
+      bash -c "npm install && npx hardhat node --hostname 0.0.0.0"
+    ports:
+      - "8545:8545"
+    environment:
+      - NODE_ENV=development

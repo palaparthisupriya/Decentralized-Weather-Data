@@ -1,0 +1,8 @@
+type WeatherReport @entity {
+  id: ID! # requestId
+  city: String!
+  temperature: BigInt!
+  description: String!
+  timestamp: BigInt!
+  requester: Bytes! # Address of the user who made the request
+}
